@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Floral Nataly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-rose: #fce4ec;
+            --soft-pink: #f8bbd0;
+            --deep-rose: #d81b60;
+            --soft-lilac: #f3e5f5;
+            --leaf-green: #e8f5e9;
+        }
+
+        body {
+            background-color: #fdfbfb;
+            font-family: 'Montserrat', sans-serif;
+            color: #4a4a4a;
+        }
+
+        .handwritten {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Fondo con imagen personalizada */
+        .main-container {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), 
+                              url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* Marco Floral con Acuarela */
+        .floral-frame {
+            position: relative;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(248, 187, 208, 0.3);
+        }
+
+        .corner-flower {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .top-left { top: -30px; left: -30px; }
+        .bottom-right { bottom: -30px; right: -30px; transform: rotate(180deg); }
+
+        .product-card {
+            transition: all 0.3s ease;
+            background: white;
+            border: 1px solid var(--primary-rose);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(216, 27, 96, 0.1);
+        }
+
+        .badge-code {
+            background-color: var(--soft-lilac);
+            color: #7b1fa2;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .price-tag {
+            color: var(--deep-rose);
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        @media print {
+            .no-print { display: none; }
+            .main-container { background-image: none !important; }
+            .floral-frame { border: none; box-shadow: none; }
+        }
+    </style>
+</head>
+<body class="main-container py-10 px-4 md:px-10">
+
+    <div class="max-w-6xl mx-auto floral-frame shadow-2xl relative rounded-3xl p-8 md:p-16">
+        
+        <!-- Decoración Floral Esquinas -->
+        <div class="corner-flower top-left">
+             <img src="https://www.transparentpng.com/download/watercolor-flower/watercolor-flower-free-png-3.png" alt="Flores Acuarela" class="w-full h-full object-contain">
+        </div>
+        <div class="corner-flower bottom-right">
+             <img src="https://www.transparentpng.com/download/watercolor-flower/watercolor-flower-free-png-3.png" alt="Flores Acuarela" class="w-full h-full object-contain">
+        </div>
+
+        <!-- Cabecera -->
+        <header class="text-center mb-20 relative z-20">
+            <h1 class="handwritten text-7xl md:text-9xl text-pink-400 drop-shadow-sm mb-2">Nataly</h1>
+            <p class="serif italic text-2xl text-gray-400 tracking-wide">Donde tus sueños florecen</p>
+            <div class="flex justify-center items-center mt-6">
+                <div class="h-[1px] w-20 bg-pink-200"></div>
+                <div class="mx-4 text-pink-300">❦</div>
+                <div class="h-[1px] w-20 bg-pink-200"></div>
+            </div>
+        </header>
+
+        <!-- Introducción -->
+        <section class="text-center mb-20 max-w-3xl mx-auto px-4">
+            <h2 class="serif text-4xl text-gray-700 mb-6">Nuestros Arreglos Exclusivos</h2>
+            <p class="text-gray-500 leading-loose text-lg font-light">
+                Cada pétalo cuenta una historia. En <span class="font-semibold text-pink-400">Nataly</span>, fusionamos la frescura de la naturaleza con diseños vanguardistas para crear momentos inolvidables. Explora nuestra colección seleccionada.
+            </p>
+        </section>
+
+        <!-- Cuadrícula de Productos -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 relative z-20">
+            
+            <!-- Producto 1 -->
+            <div class="product-card rounded-2xl p-6 flex flex-col items-center text-center">
+                <div class="w-full h-72 bg-gray-100 rounded-xl mb-6 overflow-hidden relative group">
+                    <div class="absolute inset-0 bg-pink-50 opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                    <img src="https://images.unsplash.com/photo-1591886960571-74d43a9d4166?auto=format&fit=crop&w=500&q=80" alt="Amor Infinito" class="w-full h-full object-cover">
+                </div>
+                <span class="badge-code mb-3">CÓD: NAT-001</span>
+                <h3 class="serif text-2xl font-medium text-gray-800 mb-2">Amor Infinito</h3>
+                <p class="text-sm text-gray-400 italic mb-4">Rosas premium y eucalipto fresco</p>
+                <p class="price-tag">$45.00</p>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="product-card rounded-2xl p-6 flex flex-col items-center text-center">
+                <div class="w-full h-72 bg-gray-100 rounded-xl mb-6 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1527061011665-3652c757a4d4?auto=format&fit=crop&w=500&q=80" alt="Elegancia Blanca" class="w-full h-full object-cover">
+                </div>
+                <span class="badge-code mb-3">CÓD: NAT-002</span>
+                <h3 class="serif text-2xl font-medium text-gray-800 mb-2">Elegancia Blanca</h3>
+                <p class="text-sm text-gray-400 italic mb-4">Lirios y orquídeas en cristal</p>
+                <p class="price-tag">$62.00</p>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="product-card rounded-2xl p-6 flex flex-col items-center text-center">
+                <div class="w-full h-72 bg-gray-100 rounded-xl mb-6 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1561181286-d39736abc71e?auto=format&fit=crop&w=500&q=80" alt="Caja Sorpresa" class="w-full h-full object-cover">
+                </div>
+                <span class="badge-code mb-3">CÓD: NAT-003</span>
+                <h3 class="serif text-2xl font-medium text-gray-800 mb-2">Caja Dulce</h3>
+                <p class="text-sm text-gray-400 italic mb-4">Mix de estación y follaje</p>
+                <p class="price-tag">$38.00</p>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="product-card rounded-2xl p-6 flex flex-col items-center text-center">
+                <div class="w-full h-72 bg-gray-100 rounded-xl mb-6 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=500&q=80" alt="Jardín de Ensueño" class="w-full h-full object-cover">
+                </div>
+                <span class="badge-code mb-3">CÓD: NAT-004</span>
+                <h3 class="serif text-2xl font-medium text-gray-800 mb-2">Jardín de Ensueño</h3>
+                <p class="text-sm text-gray-400 italic mb-4">Flores silvestres y hortensias</p>
+                <p class="price-tag">$55.00</p>
+            </div>
+
+            <!-- Producto 5 -->
+            <div class="product-card rounded-2xl p-6 flex flex-col items-center text-center">
+                <div class="w-full h-72 bg-gray-100 rounded-xl mb-6 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=500&q=80" alt="Tulipanes" class="w-full h-full object-cover">
+                </div>
+                <span class="badge-code mb-3">CÓD: NAT-005</span>
+                <h3 class="serif text-2xl font-medium text-gray-800 mb-2">Amanecer Tulipán</h3>
+                <p class="text-sm text-gray-400 italic mb-4">12 Tulipanes importados</p>
+                <p class="price-tag">$48.00</p>
+            </div>
+
+            <!-- Producto 6 -->
+            <div class="product-card rounded-2xl p-6 flex flex-col items-center text-center">
+                <div class="w-full h-72 bg-gray-100 rounded-xl mb-6 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80" alt="Pasión Radiante" class="w-full h-full object-cover">
+                </div>
+                <span class="badge-code mb-3">CÓD: NAT-006</span>
+                <h3 class="serif text-2xl font-medium text-gray-800 mb-2">Pasión Radiante</h3>
+                <p class="text-sm text-gray-400 italic mb-4">Rosas rojas en caja corazón</p>
+                <p class="price-tag">$70.00</p>
+            </div>
+        </div>
+
+        <!-- Pie de Página -->
+        <footer class="mt-24 border-t border-pink-100 pt-12 text-center relative z-20">
+            <p class="serif italic text-2xl text-pink-400 mb-6">"Expresa tus sentimientos con la frescura de Nataly"</p>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8 text-sm text-gray-400 font-medium">
+                <span class="flex items-center"><span class="text-pink-300 mr-2">📍</span> Av. Las Flores 123, Ciudad</span>
+                <span class="flex items-center"><span class="text-pink-300 mr-2">📞</span> +51 987 654 321</span>
+                <span class="flex items-center"><span class="text-pink-300 mr-2">🌐</span> www.flordenataly.com</span>
+            </div>
+            <div class="mt-12 no-print pb-4">
+                <button onclick="window.print()" class="bg-gradient-to-r from-pink-300 to-pink-400 text-white px-10 py-3 rounded-full hover:shadow-pink-200 hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                    Descargar Catálogo Digital
+                </button>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
